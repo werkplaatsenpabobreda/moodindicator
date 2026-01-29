@@ -2,6 +2,8 @@ input.onButtonPressed(Button.A, function () {
     if (currentMood > 0) {
         currentMood += -1
     }
+    showMoodServo()
+    showMoodLights()
 })
 function showMoodLights () {
     if (currentMood == 0) {
@@ -24,6 +26,8 @@ input.onButtonPressed(Button.B, function () {
     if (currentMood < 2) {
         currentMood += 1
     }
+    showMoodServo()
+    showMoodLights()
 })
 function showMoodServo () {
     if (currentMood == 0) {
@@ -37,19 +41,5 @@ function showMoodServo () {
 let currentMood = 0
 currentMood = 1
 basic.forever(function () {
-    if (currentMood == 0) {
-        basic.showIcon(IconNames.Sad)
-    } else if (currentMood == 1) {
-        basic.showIcon(IconNames.Asleep)
-    } else if (currentMood == 2) {
-        basic.showIcon(IconNames.Happy)
-    } else {
-        basic.showLeds(`
-            . # # # .
-            . # . # .
-            . . . # .
-            . . . . .
-            . . # . .
-            `)
-    }
+	
 })
